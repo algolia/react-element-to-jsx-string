@@ -33,7 +33,7 @@ jobs:
           package-manager-cache: false
       - run: pnpm install
       - id: select-mode
-        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 #v2.1.2
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
 
   version:
     if: needs.select-mode.outputs.mode == 'version'
@@ -52,7 +52,7 @@ jobs:
           node-version: 26.13.1
           package-manager-cache: false
       - run: pnpm install
-      - uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 #v2.1.2
+      - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
 
   pack:
     if: needs.select-mode.outputs.mode == 'publish'
@@ -74,7 +74,7 @@ jobs:
       - run: pnpm install
       - run: pnpm run build
       - id: pack
-        uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 #v2.1.2
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
 
@@ -95,7 +95,7 @@ jobs:
           node-version: 26.13.1
           package-manager-cache: false
       - run: pnpm install
-      - uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 #v2.1.2
+      - uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           create-github-releases: true
